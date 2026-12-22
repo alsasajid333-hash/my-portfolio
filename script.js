@@ -1,45 +1,56 @@
 
-// Welcome Button
+// =========================
+// MOBILE NAVIGATION
+// =========================
 
-let button = document.getElementById("welcomeBtn");
+const menuBtn = document.getElementById("menuBtn");
+const navbar = document.getElementById("navbar");
 
-if (button) {
-    button.addEventListener("click", function() {
-        alert("Welcome to my portfolio website!");
+if (menuBtn && navbar) {
+
+    menuBtn.addEventListener("click", function () {
+
+        navbar.classList.toggle("active");
+
+        const isOpen = navbar.classList.contains("active");
+
+        menuBtn.setAttribute("aria-expanded", isOpen);
+
+        menuBtn.textContent = isOpen ? "✕" : "☰";
+
     });
+
 }
 
 
-// Contact Form
+// Close menu after clicking a navigation link
 
-let form = document.getElementById("contactForm");
+const navLinks = document.querySelectorAll("#navbar a");
 
-if (form) {
+navLinks.forEach(function (link) {
 
-    form.addEventListener("submit", function(event) {
+    link.addEventListener("click", function () {
 
-        event.preventDefault();
+        navbar.classList.remove("active");
 
-        let name = document.getElementById("name").value;
+        menuBtn.setAttribute("aria-expanded", "false");
 
-        let email = document.getElementById("email").value;
-
-        let message = document.getElementById("message").value;
-
-        if (name.trim() === "" ||
-            email.trim() === "" ||
-            message.trim() === "") {
-
-            alert("Please fill all fields!");
-
-        } else {
-
-            alert("Thank you " + name + "! Your form is ready.");
-
-            form.reset();
-
-        }
+        menuBtn.textContent = "☰";
 
     });
+
+});
+
+
+// =========================
+// CURRENT YEAR IN FOOTER
+// =========================
+
+const footerYear = document.querySelector("footer p:nth-of-type(2)");
+
+if (footerYear) {
+
+    footerYear.textContent =
+        "© " + new Date().getFullYear() + " All Rights Reserved.";
 
 }
